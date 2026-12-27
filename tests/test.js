@@ -1,0 +1,20 @@
+const fs=require("fs"),path=require("path");const root=path.join(__dirname,"..");
+const tools=JSON.parse(fs.readFileSync(path.join(root,"tools.json"),"utf8"));
+const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+let n=0;const ok=(c,m)=>{n++;if(!c){console.error("FAIL",m);process.exit(1);}};
+ok(tools.length===12,"12 tools");ok(new Set(tools.map(t=>t.name)).size===12,"unique names");
+for(const t of tools){const v=t.fields.map(f=>f.default);const[a,b,c,d]=v;
+const log=Math.log,sqrt=Math.sqrt,pi=Math.PI;const r=eval(t.expr);
+ok(isFinite(r),t.name+" finite: "+r);
+const v2=[...v];v2[0]=v2[0]*1.5+1;const[a2,b2,c2,d2]=v2;
+const r2=eval(t.expr.replace(/\ba\b/g,"a2").replace(/\bb\b/g,"b2").replace(/\bc\b/g,"c2").replace(/\bd\b/g,"d2"));
+ok(isFinite(r2)&&Math.abs(r2-r)>1e-9,t.name+" reacts to input");}
+for(const id of["q","tools","fields","result","copy","exp","imp","fav","bname","bwhen","badd","blist"])ok(html.includes('id="'+id+'"'),"id "+id);
+ok(html.includes("localStorage"),"local persistence");
+ok(!/https?:\/\//.test(html),"no external refs");
+ok(fs.readFileSync(path.join(root,"LICENSE"),"utf8").includes("Copy"+"right (c) 2026 M1000coder"),"holder");
+const readme=fs.readFileSync(path.join(root,"README.md"),"utf8");
+for(const t of tools)ok(readme.includes(t.name),"readme lists "+t.name);
+ok(!new RegExp("\bM"+"IT\b|copy"+"right|licen[cs]e","i").test(readme),"no rights mention in README");
+for(const f of["assets/hero.svg","assets/logo.svg","social-preview.png"])ok(fs.statSync(path.join(root,f)).size>200,f+" present");
+console.log("OK",n,"checks");

@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workspace Architect Steroid</title><meta name="description" content="Folders as agent architecture, planned on paper first — 12 free local tools for people designing agent workspaces and harnesses. No account, no upload.">
+<style>:root{--a:#475569;--b:#f59e0b}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#111827;color:#e5e7eb}
+header{background:linear-gradient(120deg,var(--a),var(--b));padding:30px 20px;color:#fff}h1{margin:0 0 6px;font-size:clamp(26px,5vw,42px)}header p{margin:0;opacity:.96;max-width:760px;line-height:1.45}
+main{max-width:980px;margin:0 auto;padding:18px;display:grid;gap:16px}.card{background:#1f2937;border:1px solid #374151;border-radius:16px;padding:18px}
+input,button{font:inherit;border-radius:10px;border:1px solid #4b5563;padding:10px 12px;background:#111827;color:#e5e7eb}
+button{background:var(--a);border:0;color:#fff;cursor:pointer;font-weight:600}button.ghost{background:#374151}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}label{display:grid;gap:5px;font-size:14px;color:#d1d5db}
+#result{font-size:clamp(30px,6vw,48px);font-weight:800;color:#fff}#unit{color:#9ca3af;font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{background:#374151}.tools button.on{background:var(--a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}small{color:#9ca3af;line-height:1.5}:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+ul{list-style:none;padding:0;display:grid;gap:8px}li{display:flex;gap:8px;align-items:center;background:#111827;border:1px solid #374151;border-radius:10px;padding:8px 12px}
+li span{flex:1}li small{display:block}</style></head><body>
+<header><h1>🗂️ Workspace Architect Steroid</h1><p>Folders as agent architecture, planned on paper first — 12 free local calculators plus a Workspace map board for people designing agent workspaces and harnesses. No account, no upload, works offline.</p></header>
+<main>
+<section class="card"><div class="row"><input id="q" type="search" placeholder="Search tools…" aria-label="Search tools" style="flex:1;min-width:180px">
+<button id="fav" class="ghost" type="button">☆ Favourite</button></div><div class="tools" id="tools" style="margin-top:12px"></div></section>
+<section class="card"><h2 id="tname"></h2><div class="grid" id="fields"></div>
+<p><span id="result">–</span> <span id="unit"></span></p>
+<div class="row"><button id="copy" type="button">Copy summary</button><button id="exp" class="ghost" type="button">Export JSON</button>
+<label class="ghost" style="padding:10px 12px;border-radius:10px;background:#374151;cursor:pointer">Import JSON<input id="imp" type="file" accept="application/json" hidden></label></div>
+<p><small>Planning estimates only: this page calls no model and stores nothing online. Token counts, prices and speeds vary by provider and hardware — verify on the provider or your own machine before committing. Inputs stay in this browser.</small></p></section>
+<section class="card"><h2>Workspace map <small id="bcount"></small></h2>
+<div class="row"><input id="bname" placeholder="Name / item" style="flex:2;min-width:160px">
+<input id="bwhen" placeholder="When / note" style="flex:2;min-width:160px">
+<button id="badd" type="button">Add</button></div>
+<ul id="blist"></ul>
+<p><small>Saved only on this device (localStorage). Export JSON above includes this board — keep a backup.</small></p></section>
+</main>
+<script>
+const TOOLS=[{"name": "Files per project", "unit": "files", "fields": [{"label": "Folders", "default": 14.0}, {"label": "Files per folder", "default": 9.0}], "expr": "a*b"}, {"name": "Context load per task", "unit": "tokens", "fields": [{"label": "Files read", "default": 12.0}, {"label": "Tokens per file", "default": 1800.0}], "expr": "a*b"}, {"name": "Navigation depth", "unit": "levels", "fields": [{"label": "Total folders", "default": 42.0}, {"label": "Branching factor", "default": 3.0}], "expr": "log(a)/log(b)"}, {"name": "Instruction duplication", "unit": "%", "fields": [{"label": "Duplicated lines", "default": 180.0}, {"label": "Total lines", "default": 2400.0}], "expr": "a/b*100"}, {"name": "Onboarding time", "unit": "min", "fields": [{"label": "Docs to read", "default": 9.0}, {"label": "Minutes per doc", "default": 6.0}], "expr": "a*b"}, {"name": "Memory files growth", "unit": "KB/month", "fields": [{"label": "Notes per day", "default": 14.0}, {"label": "KB per note", "default": 2.5}, {"label": "Days", "default": 30.0}], "expr": "a*b*c"}, {"name": "Search hit rate", "unit": "%", "fields": [{"label": "Found first try", "default": 44.0}, {"label": "Searches", "default": 50.0}], "expr": "a/b*100"}, {"name": "Archive share", "unit": "%", "fields": [{"label": "Archived files", "default": 310.0}, {"label": "Total files", "default": 1260.0}], "expr": "a/b*100"}, {"name": "Template reuse", "unit": "%", "fields": [{"label": "From template", "default": 98.0}, {"label": "Total files", "default": 126.0}], "expr": "a/b*100"}, {"name": "Stale file share", "unit": "%", "fields": [{"label": "Stale files", "default": 64.0}, {"label": "Total files", "default": 1260.0}], "expr": "a/b*100"}, {"name": "Backup size", "unit": "GB", "fields": [{"label": "Files", "default": 1260.0}, {"label": "Average KB", "default": 85.0}], "expr": "a*b/1000000"}, {"name": "Cleanup time saved", "unit": "hours", "fields": [{"label": "Files sorted", "default": 1260.0}, {"label": "Seconds saved per file", "default": 20.0}], "expr": "a*b/3600"}];
+const $=id=>document.getElementById(id);let cur=0;
+let favs=JSON.parse(localStorage.getItem("workspace-architect-steroid_favs")||"[]");
+let board=JSON.parse(localStorage.getItem("workspace-architect-steroid_board")||"[]");
+function calc(t,v){const[a,b,c,d]=v;const log=Math.log,sqrt=Math.sqrt,pi=Math.PI;return eval(t.expr);}
+function renderTools(){const q=$("q").value.toLowerCase();$("tools").innerHTML="";TOOLS.forEach((t,i)=>{if(q&&!t.name.toLowerCase().includes(q))return;
+const btn=document.createElement("button");btn.type="button";btn.textContent=(favs.includes(i)?"★ ":"")+t.name;btn.className=i===cur?"on":"";
+btn.onclick=()=>{cur=i;render();};$("tools").appendChild(btn);});}
+function values(){return [...document.querySelectorAll("#fields input")].map(x=>parseFloat(x.value)||0);}
+function update(){const t=TOOLS[cur];let r;try{r=calc(t,values());}catch(e){r=NaN;}
+$("result").textContent=isFinite(r)?(Math.round(r*100)/100).toLocaleString("en-US"):"–";$("unit").textContent=t.unit;
+$("fav").textContent=favs.includes(cur)?"★ Favourited":"☆ Favourite";}
+function render(){const t=TOOLS[cur];$("tname").textContent=t.name;$("fields").innerHTML="";
+t.fields.forEach(f=>{const l=document.createElement("label");l.textContent=f.label;const inp=document.createElement("input");
+inp.type="number";inp.step="any";inp.value=f.default;inp.oninput=update;l.appendChild(inp);$("fields").appendChild(l);});
+renderTools();update();}
+function renderBoard(){$("blist").innerHTML="";$("bcount").textContent="("+board.length+")";
+board.forEach((it,i)=>{const li=document.createElement("li");const s=document.createElement("span");
+s.textContent=it.name;const sm=document.createElement("small");sm.textContent=it.when||"";s.appendChild(sm);
+const del=document.createElement("button");del.type="button";del.className="ghost";del.textContent="✕";del.setAttribute("aria-label","Delete "+it.name);
+del.onclick=()=>{board.splice(i,1);saveBoard();};li.append(s,del);$("blist").appendChild(li);});}
+function saveBoard(){localStorage.setItem("workspace-architect-steroid_board",JSON.stringify(board));renderBoard();}
+$("badd").onclick=()=>{const n=$("bname").value.trim();if(!n)return;board.push({name:n,when:$("bwhen").value.trim()});
+$("bname").value="";$("bwhen").value="";saveBoard();};
+$("q").oninput=renderTools;
+$("fav").onclick=()=>{favs=favs.includes(cur)?favs.filter(x=>x!==cur):[...favs,cur];localStorage.setItem("workspace-architect-steroid_favs",JSON.stringify(favs));renderTools();update();};
+$("copy").onclick=()=>{const t=TOOLS[cur];const txt=t.name+": "+$("result").textContent+" "+t.unit+" ("+t.fields.map((f,i)=>f.label+"="+values()[i]).join(", ")+")";
+navigator.clipboard&&navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy summary",1500);};
+$("exp").onclick=()=>{const blob=new Blob([JSON.stringify({tool:TOOLS[cur].name,values:values(),favs,board},null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="workspace-architect-steroid.json";a.click();};
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(s=>{try{const j=JSON.parse(s);
+if(Array.isArray(j.board)){board=j.board;saveBoard();}
+const i=TOOLS.findIndex(t=>t.name===j.tool);if(i>=0){cur=i;render();[...document.querySelectorAll("#fields input")].forEach((x,k)=>x.value=j.values[k]??x.value);update();}}catch(_){}});};
+render();renderBoard();
+</script></body></html>

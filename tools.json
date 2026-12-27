@@ -1,0 +1,186 @@
+[
+ {
+  "name": "Files per project",
+  "unit": "files",
+  "fields": [
+   {
+    "label": "Folders",
+    "default": 14.0
+   },
+   {
+    "label": "Files per folder",
+    "default": 9.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Context load per task",
+  "unit": "tokens",
+  "fields": [
+   {
+    "label": "Files read",
+    "default": 12.0
+   },
+   {
+    "label": "Tokens per file",
+    "default": 1800.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Navigation depth",
+  "unit": "levels",
+  "fields": [
+   {
+    "label": "Total folders",
+    "default": 42.0
+   },
+   {
+    "label": "Branching factor",
+    "default": 3.0
+   }
+  ],
+  "expr": "log(a)/log(b)"
+ },
+ {
+  "name": "Instruction duplication",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Duplicated lines",
+    "default": 180.0
+   },
+   {
+    "label": "Total lines",
+    "default": 2400.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Onboarding time",
+  "unit": "min",
+  "fields": [
+   {
+    "label": "Docs to read",
+    "default": 9.0
+   },
+   {
+    "label": "Minutes per doc",
+    "default": 6.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Memory files growth",
+  "unit": "KB/month",
+  "fields": [
+   {
+    "label": "Notes per day",
+    "default": 14.0
+   },
+   {
+    "label": "KB per note",
+    "default": 2.5
+   },
+   {
+    "label": "Days",
+    "default": 30.0
+   }
+  ],
+  "expr": "a*b*c"
+ },
+ {
+  "name": "Search hit rate",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Found first try",
+    "default": 44.0
+   },
+   {
+    "label": "Searches",
+    "default": 50.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Archive share",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Archived files",
+    "default": 310.0
+   },
+   {
+    "label": "Total files",
+    "default": 1260.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Template reuse",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "From template",
+    "default": 98.0
+   },
+   {
+    "label": "Total files",
+    "default": 126.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Stale file share",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Stale files",
+    "default": 64.0
+   },
+   {
+    "label": "Total files",
+    "default": 1260.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Backup size",
+  "unit": "GB",
+  "fields": [
+   {
+    "label": "Files",
+    "default": 1260.0
+   },
+   {
+    "label": "Average KB",
+    "default": 85.0
+   }
+  ],
+  "expr": "a*b/1000000"
+ },
+ {
+  "name": "Cleanup time saved",
+  "unit": "hours",
+  "fields": [
+   {
+    "label": "Files sorted",
+    "default": 1260.0
+   },
+   {
+    "label": "Seconds saved per file",
+    "default": 20.0
+   }
+  ],
+  "expr": "a*b/3600"
+ }
+]
